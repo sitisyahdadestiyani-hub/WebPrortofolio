@@ -1,0 +1,144 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Praktikum jQuery</title>
+
+    <!-- Library jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+      body {
+        font-family: Arial;
+        background-color: #f2f2f2;
+        text-align: center;
+      }
+
+      /* Tugas 6: tampilan mode gelap */
+      body.gelap {
+        background-color: #222222;
+        color: pink;
+      }
+
+      h1 {
+        color: rgb(232, 13, 13);
+      }
+
+      body.gelap h1 {
+        color: #2fc32a;
+      }
+
+      .kotak {
+        background-color: rgb(255, 255, 255);
+        color: black;
+        width: 200px;
+        padding: 20px;
+        margin: 20px auto;
+        border: 1px solid black;
+      }
+
+      button {
+        padding: 10px;
+        margin: 5px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1 id="judul">Belajar jQuery</h1>
+
+    <p id="deskripsi">Ini adalah contoh website sederhana.</p>
+
+    <button id="ubah">Ubah Judul</button>
+    <button id="sembunyi">Sembunyikan</button>
+    <button id="tampil">Tampilkan</button>
+    <!-- Tugas 2: tombol hide kotak -->
+    <button id="hideKotak">Hide Kotak</button>
+    <button id="showKotak">Show Kotak</button>
+    <!-- Tugas 6: fitur bebas -->
+    <button id="mode">Mode Gelap</button>
+
+    <hr />
+
+    <div class="kotak">
+      <h3>Kotak 1</h3>
+      <p>Belajar HTML</p>
+    </div>
+
+    <div class="kotak">
+      <h3>Kotak 2</h3>
+      <p>Belajar CSS</p>
+    </div>
+
+    <div class="kotak">
+      <h3>Kotak 3</h3>
+      <p>Belajar JavaScript</p>
+    </div>
+
+    <hr />
+
+    <input type="text" id="nama" placeholder="Masukkan nama" />
+
+    <p id="hasil"></p>
+
+    <script>
+      // Menunggu halaman selesai dimuat
+      $(document).ready(function () {
+        // 1. Mengubah judul saat tombol diklik
+        //    5. Teks tombol ikut berubah menjadi "Judul diubah"
+        $("#ubah").click(function () {
+          $("#judul").text("Selamat datang di website dengan jQuery");
+          $(this).text("Judul diubah");
+        });
+
+        // Menyembunyikan deskripsi
+        $("#sembunyi").click(function () {
+          $("#deskripsi").hide();
+        });
+
+        // Menampilkan deskripsi
+        $("#tampil").click(function () {
+          $("#deskripsi").show();
+        });
+
+        // 2. Menyembunyikan semua kotak
+        $("#hideKotak").click(function () {
+          $(".kotak").hide();
+        });
+
+        // Menampilkan kembali semua kotak
+        $("#showKotak").click(function () {
+          $(".kotak").show();
+        });
+
+        // 3. Kotak berubah biru saat mouse masuk
+        $(".kotak").mouseenter(function () {
+          $(this).css("background-color", "pink");
+        });
+
+        // 3. Kotak kembali putih saat mouse keluar
+        $(".kotak").mouseleave(function () {
+          $(this).css("background-color", "white");
+        });
+
+        // 4. Saat input kehilangan fokus: "Selamat datang" + nama
+        $("#nama").blur(function () {
+          var nama = $(this).val();
+
+          $("#hasil").text("Selamat datang " + nama);
+        });
+
+        // 6. Fitur bebas: mode gelap / terang
+        $("#mode").click(function () {
+          $("body").toggleClass("gelap");
+
+          if ($("body").hasClass("gelap")) {
+            $(this).text("Mode Terang");
+          } else {
+            $(this).text("Mode Gelap");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

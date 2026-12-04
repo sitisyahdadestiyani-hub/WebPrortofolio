@@ -1,0 +1,134 @@
+/* Tema Ungu Taro */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+    --taro-50:  #f6f2fa;
+    --taro-100: #ebe3f5;
+    --taro-200: #d9c9ec;
+    --taro-300: #c1a8e0;
+    --taro-400: #a98bd0;
+    --taro-500: #8f6bbd;
+    --taro-600: #744fa3;
+    --taro-700: #5a3d82;
+    --taro-900: #33224d;
+    --putih: #ffffff;
+    --error: #b4426b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: var(--taro-900);
+    background:
+        radial-gradient(circle at 15% 10%, var(--taro-200) 0, transparent 45%),
+        radial-gradient(circle at 85% 90%, var(--taro-300) 0, transparent 40%),
+        var(--taro-50);
+    background-attachment: fixed;
+}
+
+h1 {
+    margin: 0 0 1.5rem;
+    text-align: center;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 800;
+    color: var(--taro-700);
+}
+
+.container {
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: var(--putih);
+    border: 1px solid var(--taro-200);
+    border-radius: 24px;
+    box-shadow: 0 18px 40px -18px rgba(90, 61, 130, 0.45);
+}
+
+.container h2 {
+    margin: 0 0 1.5rem;
+    padding-bottom: 1rem;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--taro-600);
+    border-bottom: 2px dashed var(--taro-200);
+}
+
+label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--taro-700);
+}
+
+/* <br> di HTML tidak perlu memberi jarak ganda */
+.container br { display: none; }
+
+input[type="text"] {
+    width: 100%;
+    margin-bottom: 1.1rem;
+    padding: 0.75rem 1rem;
+    font: inherit;
+    color: var(--taro-900);
+    background: var(--taro-50);
+    border: 2px solid var(--taro-100);
+    border-radius: 12px;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+input[type="text"]::placeholder { color: var(--taro-400); }
+
+input[type="text"]:focus {
+    outline: none;
+    background: var(--putih);
+    border-color: var(--taro-500);
+    box-shadow: 0 0 0 4px rgba(143, 107, 189, 0.22);
+}
+
+button {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    font: inherit;
+    font-weight: 800;
+    color: var(--putih);
+    background: linear-gradient(135deg, var(--taro-500), var(--taro-700));
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+}
+
+button:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 8px 18px -8px rgba(90, 61, 130, 0.7);
+}
+
+button:active { transform: translateY(1px); }
+
+button:focus-visible {
+    outline: 3px solid var(--taro-300);
+    outline-offset: 3px;
+}
+
+#hasil {
+    margin-top: 1.25rem;
+    padding: 1rem;
+    text-align: center;
+    font-weight: 700;
+    color: var(--taro-700);
+    background: var(--taro-100);
+    border-left: 5px solid var(--taro-500);
+    border-radius: 12px;
+}
+
+/* sembunyikan kotak hasil saat masih kosong */
+#hasil:empty { display: none; }
+
+@media (max-width: 480px) {
+    .container { padding: 1.5rem 1.25rem; border-radius: 20px; }
+}

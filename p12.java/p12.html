@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Belajar JavaScript</title>
+</head>
+<body>
+  <h1>Belajar JavaScript</h1>
+
+  <label for="inputNama">Masukkan Nama:</label>
+  <input type="text" id="inputNama" placeholder="Ketik nama...">
+  <button id="btnKlik">Klik Saya</button>
+
+  <p id="hasil"></p>
+
+  <script>
+    // 1. Ambil elemen dari HTML
+    const inputNama = document.getElementById("inputNama");
+    const tombol = document.getElementById("btnKlik");
+    const hasil = document.getElementById("hasil");
+
+    // 2. Fungsi yang dijalankan saat tombol diklik
+    function tampilkanPesan() {
+      const nama = inputNama.value.trim();
+
+      // Validasi: nama tidak boleh kosong
+      if (nama === "") {
+        alert("Nama belum diisi, silakan isi dulu!");
+        return;
+      }
+
+      // alert(): menampilkan kotak pesan di layar popart
+      alert("Halo, " + nama + "! Selamat datang.");
+
+      // console.log(): menulis pesan di Console (tekan F12)
+      console.log("Nama yang dimasukkan: " + nama);
+
+      // prompt(): meminta masukan tambahan dari pengguna (input data)
+      const bahasa = prompt("Hai " + nama + ", apa bahasa pemrograman favoritmu?", "JavaScript");
+
+      // prompt() mengembalikan null jika pengguna menekan Cancel
+      if (bahasa !== null && bahasa.trim() !== "") {
+        console.log("Bahasa favorit " + nama + ": " + bahasa);
+        hasil.textContent = "Selamat belajar JavaScript, " + nama + "! Bahasa favoritmu: " + bahasa + ".";
+      } else {
+        console.log("Pengguna tidak mengisi bahasa favorit.");
+        hasil.textContent = "Selamat belajar JavaScript, " + nama + "!";
+      }
+    }
+
+    // 3. Pasang event klik pada tombol (tanpa tanda kurung pada nama fungsi)
+    tombol.addEventListener("click", tampilkanPesan);
+  </script>
+</body>
+</html>
